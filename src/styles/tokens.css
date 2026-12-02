@@ -1,0 +1,169 @@
+/* ==========================================================================
+   OutFlo® — Industrial Streetwear Design Tokens & Global Reset
+   Palette: Carbon Black #111111 · Bone White #E9E7E0 · Concrete Grey #858580
+            Military Olive #4A4D3C · Acid Green #D5FA38
+   ========================================================================== */
+
+:root {
+  --bg-carbon: #111111;
+  --bg-carbon-elevated: #181816;
+  --bg-bone: #E9E7E0;
+  --bg-olive: #4A4D3C;
+
+  --fg-bone: #E9E7E0;
+  --fg-carbon: #111111;
+  --fg-concrete: #858580;
+  --fg-muted: rgba(233, 231, 224, 0.72);
+
+  --accent-acid: #D5FA38;
+
+  /* Structural 1px Hairlines */
+  --hairline: rgba(233, 231, 224, 0.14);
+  --hairline-strong: rgba(233, 231, 224, 0.30);
+  --hairline-dark: rgba(17, 17, 17, 0.18);
+
+  /* Brutalist Sharp 0px Geometry */
+  --radius-sharp: 0px;
+
+  /* Typography */
+  --font-display: 'Barlow Condensed', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion */
+  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Layout Rhythm */
+  --pad-x: clamp(18px, 3vw, 44px);
+  --nav-h: 58px;
+
+  /* Z-Index Scale */
+  --z-content: 10;
+  --z-hud: 40;
+  --z-mobile-menu: 45;
+  --z-stage: 50;
+  --z-modal: 52;
+  --z-drawer-backdrop: 54;
+  --z-drawer: 55;
+  --z-grain: 60;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+}
+
+html {
+  background-color: var(--bg-carbon);
+  color: var(--fg-bone);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-carbon);
+  color: var(--fg-bone);
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--accent-acid);
+  color: var(--fg-carbon);
+}
+
+body.is-scroll-locked,
+body.is-menu-open {
+  overflow: hidden;
+}
+
+img,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  border-radius: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.of-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-left: var(--pad-x);
+  padding-right: var(--pad-x);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-acid);
+  outline-offset: 2px;
+}
+
+/* Fixed pointer-events: none subtle 35mm film grain */
+.gs-film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  opacity: 0.036;
+  mix-blend-mode: overlay;
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
